@@ -1,73 +1,59 @@
-# React + TypeScript + Vite
+# Soccer Stat
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Веб-приложение для просмотра футбольных лиг, команд и календаря матчей на базе Football-Data API.
 
-Currently, two official plugins are available:
+## Технологии
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript
+- Vite
+- Ant Design
+- TanStack Query
+- React Router
+- Axios
+- Dayjs
 
-## React Compiler
+## Функциональность
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Список лиг с поиском и пагинацией.
+- Список команд с поиском и пагинацией.
+- Страница календаря матчей для выбранной лиги/команды.
+- Фильтрация матчей по диапазону дат.
+- Локализация статусов матчей на русский язык.
 
-## Expanding the ESLint configuration
+## Маршруты
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- `/leagues` — список лиг.
+- `/leagues/:id` — календарь матчей лиги.
+- `/teams` — список команд.
+- `/teams/:id` — календарь матчей команды.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Запуск проекта
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Скрипты
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `npm run dev` — запуск dev-сервера.
+- `npm run build` — проверка TypeScript + production build.
+- `npm run lint` — проверка ESLint.
+- `npm run preview` — локальный preview production-сборки.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Важные детали
+
+- В dev-режиме используется Vite proxy (`/api -> VITE_API_BASE_URL`), чтобы избежать CORS в браузере.
+- При отсутствии обязательных env приложение показывает корректное состояние ошибки конфигурации API.
+
+## Структура проекта
+
+```text
+src/
+  app/         # конфигурация приложения (layout, router)
+  pages/       # страницные компоненты
+  widgets/     # крупные UI-блоки (header, grids, table)
+  features/    # пользовательские фичи (search, filter)
+  entities/    # доменные сущности (league, team, match)
+  shared/      # общие утилиты и API-клиент
 ```
