@@ -1,0 +1,33 @@
+.table-shell {
+  overflow: hidden;
+}
+
+.table-shell > .page-section,
+.table-shell > .page-alert,
+.table-shell > .page-breadcrumb,
+.table-shell > .table-shell__table {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.table-shell .ant-table {
+  background: transparent;
+}
+
+.table-shell .ant-table-thead > tr > th {
+  background: rgba(17, 106, 204, 0.05);
+  color: var(--dark-blue);
+  font-weight: 600;
+}
+
+.table-shell .ant-table-tbody > tr > td {
+  border-bottom-color: rgba(217, 221, 231, 0.55);
+}
+
+.table-shell .ant-table-empty .ant-table-cell {
+  background: transparent;
+}
+
+.table-shell .ant-pagination {
+  padding: 16px 0 0;
+}

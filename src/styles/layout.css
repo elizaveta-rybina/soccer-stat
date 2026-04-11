@@ -1,0 +1,49 @@
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.page-breadcrumb {
+  margin-bottom: 24px;
+  font-size: 16px;
+}
+
+.page-section {
+  margin-bottom: 24px;
+}
+
+.page-alert {
+  margin-bottom: 24px;
+}
+
+.page-spin {
+  display: block;
+  margin: 50px auto;
+}
+
+.page-pagination {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.page-pagination.ant-pagination {
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .page-breadcrumb {
+    font-size: 14px;
+  }
+}
