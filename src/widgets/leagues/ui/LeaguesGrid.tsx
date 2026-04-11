@@ -53,7 +53,11 @@ export const LeaguesGrid = () => {
 					<Col xs={24} sm={12} md={8} lg={6} key={league.id}>
 						<LeagueCard
 							league={league}
-							onClick={id => navigate(`/leagues/${id}`)}
+							onClick={() =>
+								navigate(`/leagues/${league.id}`, {
+									state: { entityName: league.name }
+								})
+							}
 						/>
 					</Col>
 				))}

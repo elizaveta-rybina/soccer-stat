@@ -23,6 +23,8 @@ export const MatchesTable = ({
 
 	const hookToUse = entityType === 'league' ? useLeagueMatches : useTeamMatches
 	const { data, isLoading, isError } = hookToUse(entityId, filters)
+	const fallbackEntityName =
+		entityType === 'league' ? `Лига #${entityId}` : `Команда #${entityId}`
 
 	const breadcrumbItems = [
 		{
@@ -32,7 +34,7 @@ export const MatchesTable = ({
 				</Link>
 			)
 		},
-		{ title: entityName || 'Загрузка...' }
+		{ title: entityName || fallbackEntityName }
 	]
 
 	return (

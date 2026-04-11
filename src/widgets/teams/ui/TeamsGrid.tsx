@@ -51,7 +51,14 @@ export const TeamsGrid = () => {
 			<Row gutter={[24, 24]}>
 				{paginatedTeams.map(team => (
 					<Col xs={24} sm={12} md={8} lg={6} key={team.id}>
-						<TeamCard team={team} onClick={id => navigate(`/teams/${id}`)} />
+						<TeamCard
+							team={team}
+							onClick={() =>
+								navigate(`/teams/${team.id}`, {
+									state: { entityName: team.name }
+								})
+							}
+						/>
 					</Col>
 				))}
 			</Row>
