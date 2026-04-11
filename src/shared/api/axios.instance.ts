@@ -2,9 +2,10 @@ import axios from 'axios'
 
 const token = import.meta.env.VITE_API_TOKEN
 const baseURL = import.meta.env.VITE_API_BASE_URL
+const isDev = import.meta.env.DEV
 
 const missingEnvVars = [
-	!baseURL ? 'VITE_API_BASE_URL' : null,
+	!baseURL && !isDev ? 'VITE_API_BASE_URL' : null,
 	!token ? 'VITE_API_TOKEN' : null
 ].filter(Boolean)
 
@@ -22,7 +23,7 @@ if (token) {
 }
 
 export const apiClient = axios.create({
-	baseURL: baseURL ?? '',
+	baseURL: isDev ? '/api' : (baseURL ?? ''),
 	timeout: 10000,
 	headers
 })
