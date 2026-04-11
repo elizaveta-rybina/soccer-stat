@@ -18,7 +18,7 @@ export const Header = () => {
 
 	return (
 		<header className='header-content header-content--layout'>
-			<div className='header-brand'>FIFA</div>
+			<div className='header-brand' aria-label='FIFA logo' />
 			<Menu
 				mode='horizontal'
 				selectedKeys={[selectedKey]}

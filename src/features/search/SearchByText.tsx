@@ -1,4 +1,3 @@
-import { SearchOutlined } from '@ant-design/icons'
 import { Input } from 'antd'
 import type { ChangeEvent } from 'react'
 
@@ -24,7 +23,14 @@ export const SearchByText = ({
 			placeholder={placeholder}
 			value={value}
 			onChange={handleInputChange}
-			prefix={<SearchOutlined className='search-by-text__icon' />}
+			prefix={
+				<img
+					src='/search.svg'
+					alt=''
+					aria-hidden='true'
+					className='search-by-text__icon'
+				/>
+			}
 		/>
 	)
 }

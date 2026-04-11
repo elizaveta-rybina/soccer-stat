@@ -1,4 +1,5 @@
 export const knownMatchStatuses = [
+	'TIMED',
 	'SCHEDULED',
 	'LIVE',
 	'IN_PLAY',
@@ -12,6 +13,7 @@ export const knownMatchStatuses = [
 export type MatchStatus = (typeof knownMatchStatuses)[number]
 
 export const matchStatusMap: Record<MatchStatus, string> = {
+	TIMED: 'По расписанию',
 	SCHEDULED: 'Запланирован',
 	LIVE: 'В прямом эфире',
 	IN_PLAY: 'В игре',
